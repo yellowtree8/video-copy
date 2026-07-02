@@ -89,7 +89,13 @@ export function spawnAsync(
     child.stderr.on("data", (chunk) => {
       stderr += chunk.toString();
     });
-    child.on("error", reject);
+    child.on("error", (error) => {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+        reject(new Error(`找不到可执行命令: ${command}。请在 .env 里配置正确的 YTDLP_BIN，或者安装 yt-dlp 并加入 PATH。`));
+        return;
+      }
+      reject(error);
+    });
     child.on("close", (code) => {
       if (code === 0) {
         resolve({ stdout, stderr });
