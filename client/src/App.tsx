@@ -372,6 +372,7 @@ export default function App() {
                   <div className="card-title">{item.title}</div>
                   <div className="card-meta">
                     <span>{item.channel}</span>
+                    {item.durationSeconds != null && <span>{formatTime(item.durationSeconds)}</span>}
                     <span>{formatViews(item.viewCount)}</span>
                     <span>分数 {item.score.toFixed(2)}</span>
                   </div>
