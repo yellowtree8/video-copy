@@ -17,6 +17,7 @@
 
 ## 环境变量
 
+- 建议在项目根目录新建 `.env`，复制 `.env.example` 后修改。
 - `PORT`：后端端口，默认 `3000`
 - `YTDLP_BIN`：`yt-dlp` 可执行文件路径，默认 `yt-dlp`
 - `FFMPEG_BIN`：`ffmpeg` 可执行文件路径，默认 `ffmpeg`
@@ -37,3 +38,33 @@ npm run dev
 npm run build
 node dist/server/index.js
 ```
+
+## Quick env setup
+
+Create a `.env` file in the project root and use these keys:
+
+```bash
+PORT=3000
+YTDLP_BIN=yt-dlp
+YTDLP_ARGS=
+FFMPEG_BIN=ffmpeg
+TRANSLATION_API_BASE=https://api.openai.com/v1
+TRANSLATION_API_KEY=your-api-key
+TRANSLATION_MODEL=gpt-4.1-mini
+TRANSLATION_BATCH_SIZE=32
+```
+
+If `yt-dlp` is installed as a Python module instead of a standalone binary, use:
+
+```bash
+YTDLP_BIN=python
+YTDLP_ARGS=-m yt_dlp
+```
+
+If yt-dlp warns about JS runtime support, set this to an installed runtime:
+
+```bash
+YTDLP_JS_RUNTIMES=node:C:\Program Files\nodejs\node.exe
+```
+
+By default, the pipeline prefers English subtitles first and then translates them into Chinese.
